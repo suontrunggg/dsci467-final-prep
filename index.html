@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 
 <html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<title>Ôn Final: 100 câu + Anomaly Detection</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<title>DSCI 467 · Ôn Final (iPhone 14 Pro Max &amp; iPad Pro M1)</title>
+
 <style>
 :root{--bg:#fff;--ink:#111;--muted:#555;--line:#ddd;--soft:#f5f5f5;--accent:#111;
 --wrong:#c62828;--wrong-soft:#fdeaea;--right:#1b7f3b;--right-soft:#d4f1dc;--warn:#8a6400;--warn-soft:#fff8e1;
@@ -227,7 +227,111 @@ body.essay-mode .mcq .reveal-btn { display: inline-flex; align-items: center; }
   .opt, .practice .opt { font-size: 16.5px; padding: 11px 13px; }
   nav.tabs a { font-size: 15px; padding: 9px 12px; }
 }
-</style></head><body>
+
+/* === Native iOS / iPadOS (iPhone 14 Pro Max & iPad Pro M1) Optimization === */
+:root {
+  --body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { -webkit-tap-highlight-color: transparent; }
+html, body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* iPhone 14 Pro Max: 430pt wide, Dynamic Island top, Home Indicator bottom */
+.ios-bottom-nav {
+  display: none;
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+  border-top: 1px solid var(--line);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+}
+[data-theme="dark"] .ios-bottom-nav {
+  background: rgba(24, 32, 48, 0.92);
+}
+.ios-bottom-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+}
+.ios-bottom-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  min-height: 48px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  line-height: 1.15;
+}
+.ios-bottom-nav a .ico { font-size: 19px; line-height: 1; }
+.ios-bottom-nav a[aria-current="page"] {
+  color: var(--accent);
+  background: rgba(29, 78, 216, 0.1);
+}
+[data-theme="dark"] .ios-bottom-nav a[aria-current="page"] {
+  background: rgba(96, 165, 250, 0.16);
+}
+
+/* Prevent horizontal overflow on tables & formulas on iPhone */
+.tbl {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 10px;
+}
+.formula {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  word-break: break-word;
+}
+
+/* iPhone 14 Pro Max & smaller phones (<= 600px) */
+@media (max-width: 600px) {
+  nav.tabs { display: none; }
+  .ios-bottom-nav { display: block; }
+  header.top {
+    padding-top: calc(16px + env(safe-area-inset-top));
+    padding-bottom: 10px;
+  }
+  main { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .wrap { padding: 0 14px; }
+  h1 { font-size: 28px; }
+  h2 { font-size: 22px; }
+  h3 { font-size: 19px; }
+  body { font-size: 17px; line-height: 1.6; }
+  .mcq, .qa { padding: 15px 14px; border-radius: 14px; }
+  .mcq .q, .qa .q { font-size: 17.5px; }
+  .opt, .practice .opt { font-size: 16.5px; padding: 12px 13px; min-height: 48px; }
+  .practice .bar { top: env(safe-area-inset-top); border-radius: 12px; font-size: 15px; }
+  .toolbar-btns { width: 100%; }
+  .mode-btn { flex: 1 1 auto; text-align: center; font-size: 15px; }
+}
+
+/* iPad Pro M1 (11" 834px & 12.9" 1024px–1366px) */
+@media (min-width: 768px) and (max-width: 1366px) {
+  .wrap { max-width: 980px; padding: 0 28px; }
+  header.top { padding-top: calc(22px + env(safe-area-inset-top)); }
+  body { font-size: 18.5px; line-height: 1.68; }
+  h1 { font-size: 38px; }
+  .mcq, .qa { padding: 20px 24px; border-radius: 16px; }
+  .mcq .q, .qa .q { font-size: 19.5px; }
+  .opt, .practice .opt { font-size: 18px; padding: 13px 16px; min-height: 50px; }
+  nav.tabs .wrap { justify-content: center; gap: 10px; padding: 10px 28px; }
+  nav.tabs a { font-size: 16.5px; padding: 10px 18px; }
+  .practice .bar { top: 64px; }
+}
+</style><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="telephone=no" name="format-detection"/></head><body>
 <header class="top wrap"><div class="eyebrow">DSCI 467 · Data Mining in Economics · Final</div><h1>Ôn Final: 100 câu + Anomaly Detection</h1>
 <p class="lede">Nguồn: artifact DSCI 467 Theory Drill (100 câu), quiz 'Topics up to DBSCAN' (folder Final Exam), 2 đề mẫu midterm (folder Ôn thi) và slide Topic 8 Anomaly Detection. Final 40%, written short answer.</p><div class="scores"><div class="score">Quiz up to DBSCAN <b>17/20</b><small>Sai Q4 (weighted vote), Q14 (silhouette), Q20 (border point)</small></div><div class="toolbar-btns"><button class="mode-btn" id="themeToggle" type="button">🌙 Dark Mode</button><button class="mode-btn" id="essayToggle" type="button">✍️ Chế độ Tự luận: TẮT</button></div></div></header>
 <nav class="tabs"><div class="wrap"><a href="#quiz">Chữa Quiz 17/20</a><a href="#anomaly">Anomaly Detection</a><a href="#adpractice">Anomaly: 35 câu</a><a href="#drill">100 câu</a><a href="#midterm">Đề mẫu có giải</a></div></nav>
@@ -375,4 +479,39 @@ AP = trung bình precision@k tại thứ hạng của từng anomaly</div>
     q.appendChild(rb);
   });
 })();
-</script></body></html>
+
+(function(){
+  function syncBottom(h) {
+    document.querySelectorAll('.ios-bottom-nav a').forEach(function(a){
+      if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  document.querySelectorAll('.ios-bottom-nav a').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var h = a.getAttribute('href').slice(1);
+      var topLink = document.querySelector('nav.tabs a[href="#' + h + '"]');
+      if (topLink) topLink.click();
+      syncBottom(h);
+    });
+  });
+  document.querySelectorAll('nav.tabs a').forEach(function(a){
+    a.addEventListener('click', function(){
+      syncBottom(a.getAttribute('href').slice(1));
+    });
+  });
+  var cur = (location.hash || '#quiz').slice(1);
+  syncBottom(cur);
+})();
+</script>
+<nav aria-label="Điều hướng iPhone" class="ios-bottom-nav">
+<div class="ios-bottom-nav-grid">
+<a href="#quiz"><span class="ico">📝</span><span>Quiz 20</span></a>
+<a href="#anomaly"><span class="ico">🚨</span><span>Anomaly</span></a>
+<a href="#adpractice"><span class="ico">⚡</span><span>AD 35</span></a>
+<a href="#drill"><span class="ico">📚</span><span>100 Câu</span></a>
+<a href="#midterm"><span class="ico">📄</span><span>Đề mẫu</span></a>
+</div>
+</nav>
+</body></html>
